@@ -3,9 +3,16 @@ import { useState } from "react";
 const services=["Custom Software","ERP","CRM","AI Chatbot","AI Automation","Agentic AI","Generative AI","Web Development","Mobile App","UI/UX","API Integration","Cloud","Digital Transformation"];
 export default function LeadForm(){
   const [st,setSt]=useState<"idle"|"busy"|"ok"|"err">("idle");
-  async function go(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const fm=e.currentTarget;setSt("busy");
-    const r=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(fm)))});
-    setSt(r.ok?"ok":"err"); if(r.ok) fm.reset();}
+  async function go(e:React.FormEvent<HTMLFormElement>){
+    e.preventDefault();
+    const fm=e.currentTarget;
+    setSt("busy");
+    const data:Record<string,string>={};
+    new FormData(fm).forEach((v,k)=>{data[k]=String(v)});
+    const r=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+    setSt(r.ok?"ok":"err");
+    if(r.ok) fm.reset();
+  }
   return <form onSubmit={go} className="glass rounded-3xl p-8 grid gap-4 max-w-xl">
     <input name="name" required placeholder="Name" className="inp"/><input name="company" placeholder="Company" className="inp"/>
     <input name="email" type="email" required placeholder="Email" className="inp"/><input name="phone" placeholder="Phone" className="inp"/>
