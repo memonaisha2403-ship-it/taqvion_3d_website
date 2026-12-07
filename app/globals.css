@@ -1,0 +1,9 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{background:#050A20;color:#fff;font-family:Inter,system-ui,sans-serif}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.gtext{background:linear-gradient(90deg,#08D9EE,#087BFF);-webkit-background-clip:text;color:transparent}
+.btn{padding:.85rem 1.6rem;border-radius:999px;font-weight:600;transition:.3s}
+.btn-p{background:linear-gradient(135deg,#08D9EE,#087BFF);color:#021028;box-shadow:0 0 40px rgba(8,217,238,.35)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 0 60px rgba(8,217,238,.6)}
+.inp{width:100%;padding:.9rem 1rem;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
